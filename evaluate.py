@@ -15,7 +15,7 @@ from torch.utils.data import ConcatDataset, DataLoader
 from torchvision import datasets, transforms
 from sklearn.metrics import classification_report, confusion_matrix
 
-from train import MEAN, STD, build_model, get_device
+from train import MEAN, STD, arch_from_path, build_model, get_device
 
 TEST_TF = transforms.Compose([
     transforms.Resize(256), transforms.CenterCrop(224),
@@ -24,16 +24,15 @@ TEST_TF = transforms.Compose([
 
 
 def load_model(path, device):
-    model = build_model(pretrained=False)
+    model = build_model(pretrained=False, arch=arch_from_path(path))
     model.load_state_dict(th.load(path, map_location=device))
     return model.to(device).eval()
 
 
 @th.no_grad()
 def predict(model, loader, device):
-    """Returns embeddings (N, 512), probabilities (N, 37), labels (N,)."""
     fc = model.fc
-    model.fc = nn.Identity()  
+    model.fc = nn.Identity()
     embs, probs, labels = [], [], []
     for images, y in loader:
         e = model(images.to(device))
@@ -45,7 +44,6 @@ def predict(model, loader, device):
 
 
 def precision_at_k(features, labels, k=5):
-    """Share of the k nearest neighbours (cosine similarity, excluding itself) with the same class."""
     f = features / (np.linalg.norm(features, axis=1, keepdims=True) + 1e-8)
     sim = f @ f.T
     np.fill_diagonal(sim, -np.inf)
@@ -82,6 +80,7 @@ def main():
     kw = dict(batch_size=64, num_workers=min(4, os.cpu_count() or 1))
     test_loader = DataLoader(test, shuffle=False, **kw)
 
+
     lines = ["Test set results (mean ± std over seeds)", ""]
     groups = {}
     for path in sorted(glob.glob("models/*.pt")):
@@ -95,7 +94,7 @@ def main():
         lines.append(f"{group} ({len(rs)} seeds): top1 {mean_std([r[0] for r in rs])}% | "
                      f"top5 {mean_std([r[1] for r in rs])}% | precision@5 {mean_std([r[2] for r in rs])}%")
 
-    # ---- 2. Baselines ----
+
     train_labels = np.array(trainval._labels)
     test_labels = np.array(test._labels)
     majority = np.bincount(train_labels).argmax()
@@ -110,6 +109,7 @@ def main():
     print("\n" + summary)
     with open("outputs/summary.txt", "w", encoding="utf-8") as f:
         f.write(summary + "\n")
+
 
     model = load_model(args.best, device)
     run = os.path.basename(args.best)[:-3]
@@ -149,6 +149,7 @@ def main():
     fig.savefig("outputs/errors.png", dpi=120)
     plt.close(fig)
 
+
     all_data = ConcatDataset([trainval, test])
     emb, probs, y = predict(model, DataLoader(all_data, shuffle=False, **kw), device)
     paths = [p.as_posix() for p in trainval._images] + [p.as_posix() for p in test._images]
@@ -159,6 +160,8 @@ def main():
         for i in range(len(paths)):
             k = probs[i].argmax()
             f.write(f"{i},{paths[i]},{splits[i]},{classes[y[i]]},{classes[k]},{probs[i, k]:.4f}\n")
+    with open("outputs/model.txt", "w", encoding="utf-8") as f:
+        f.write(args.best.replace("\\", "/"))
     with open("outputs/classes.json", "w", encoding="utf-8") as f:
         json.dump(classes, f, indent=1)
     print(f"\nExported {len(paths)} images to outputs/ (index.csv, embeddings.npy, classes.json)")

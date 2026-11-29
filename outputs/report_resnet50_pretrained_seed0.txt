@@ -1,0 +1,55 @@
+                            precision    recall  f1-score   support
+
+                Abyssinian      0.877     0.949     0.912        98
+          American Bulldog      0.764     0.940     0.843       100
+ American Pit Bull Terrier      0.825     0.520     0.638       100
+              Basset Hound      0.914     0.960     0.937       100
+                    Beagle      0.958     0.910     0.933       100
+                    Bengal      0.827     0.910     0.867       100
+                    Birman      0.888     0.790     0.836       100
+                    Bombay      0.896     0.977     0.935        88
+                     Boxer      0.947     0.909     0.928        99
+         British Shorthair      0.988     0.850     0.914       100
+                 Chihuahua      0.921     0.930     0.925       100
+              Egyptian Mau      0.920     0.835     0.876        97
+    English Cocker Spaniel      0.979     0.950     0.964       100
+            English Setter      0.990     0.950     0.969       100
+        German Shorthaired      0.909     1.000     0.952       100
+            Great Pyrenees      1.000     0.980     0.990       100
+                  Havanese      0.933     0.970     0.951       100
+             Japanese Chin      0.990     1.000     0.995       100
+                  Keeshond      1.000     1.000     1.000        99
+                Leonberger      1.000     1.000     1.000       100
+                Maine Coon      0.909     0.900     0.905       100
+        Miniature Pinscher      0.969     0.930     0.949       100
+              Newfoundland      0.980     0.980     0.980       100
+                   Persian      0.937     0.890     0.913       100
+                Pomeranian      0.970     0.980     0.975       100
+                       Pug      0.990     0.990     0.990       100
+                   Ragdoll      0.785     0.840     0.812       100
+              Russian Blue      0.948     0.910     0.929       100
+             Saint Bernard      0.990     0.990     0.990       100
+                   Samoyed      0.990     1.000     0.995       100
+          Scottish Terrier      0.942     0.990     0.966        99
+                 Shiba Inu      0.980     1.000     0.990       100
+                   Siamese      0.869     0.930     0.899       100
+                    Sphynx      0.980     0.980     0.980       100
+Staffordshire Bull Terrier      0.648     0.764     0.701        89
+           Wheaten Terrier      1.000     0.930     0.964       100
+         Yorkshire Terrier      0.990     1.000     0.995       100
+
+                  accuracy                          0.928      3669
+                 macro avg      0.930     0.928     0.927      3669
+              weighted avg      0.931     0.928     0.928      3669
+
+Most confused (true -> predicted: count)
+  American Pit Bull Terrier -> Staffordshire Bull Terrier: 30
+  Egyptian Mau -> Bengal: 15
+  Staffordshire Bull Terrier -> American Bulldog: 11
+  American Pit Bull Terrier -> American Bulldog: 11
+  Birman -> Siamese: 10
+  Birman -> Ragdoll: 9
+  Staffordshire Bull Terrier -> American Pit Bull Terrier: 8
+  Ragdoll -> Birman: 8
+  Boxer -> American Bulldog: 7
+  Beagle -> Basset Hound: 7

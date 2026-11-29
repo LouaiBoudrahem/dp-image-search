@@ -45,9 +45,11 @@ def make_loaders(data_dir, batch_size, seed, augment=True):
     if train_tf is None:
         train_tf = test_tf
 
+
     trainval_aug = datasets.OxfordIIITPet(data_dir, split="trainval", download=True, transform=train_tf)
     trainval_plain = datasets.OxfordIIITPet(data_dir, split="trainval", download=True, transform=test_tf)
     test = datasets.OxfordIIITPet(data_dir, split="test", download=True, transform=test_tf)
+
 
     idx = np.random.RandomState(seed).permutation(len(trainval_aug))
     n_val = int(0.15 * len(idx))
@@ -61,10 +63,13 @@ def make_loaders(data_dir, batch_size, seed, augment=True):
     return train_loader, val_loader, test_loader
 
 
-def build_model(pretrained):
-    weights = models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
-    model = models.resnet18(weights=weights)
-    model.fc = nn.Linear(model.fc.in_features, NUM_CLASSES)  # 512 -> 37
+def arch_from_path(path):
+    return "resnet50" if "resnet50" in os.path.basename(str(path)) else "resnet18"
+
+
+def build_model(pretrained, arch="resnet18"):
+    model = getattr(models, arch)(weights="DEFAULT" if pretrained else None)
+    model.fc = nn.Linear(model.fc.in_features, NUM_CLASSES)
     return model
 
 
@@ -84,6 +89,7 @@ def evaluate(model, loader, device):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--arch", default="resnet18", choices=["resnet18", "resnet50"])
     p.add_argument("--scratch", action="store_true", help="train from scratch (no ImageNet weights)")
     p.add_argument("--no-augment", action="store_true", help="ablation: disable data augmentation")
     p.add_argument("--seed", type=int, default=0)
@@ -99,14 +105,15 @@ def main():
     device = get_device()
     set_seed(args.seed)
 
-    name = f"resnet18_{'pretrained' if pretrained else 'scratch'}{'_noaug' if args.no_augment else ''}_seed{args.seed}"
+    name = f"{args.arch}_{'pretrained' if pretrained else 'scratch'}{'_noaug' if args.no_augment else ''}_seed{args.seed}"
     print(f"Run: {name} | device: {device} | epochs: {epochs} | lr: {lr}")
 
     train_loader, val_loader, test_loader = make_loaders(
         args.data_dir, args.batch_size, args.seed, augment=not args.no_augment)
-    model = build_model(pretrained).to(device)
+    model = build_model(pretrained, args.arch).to(device)
 
     if pretrained:
+
         head = list(model.fc.parameters())
         backbone = [p for n, p in model.named_parameters() if not n.startswith("fc.")]
         optimizer = th.optim.Adam([{"params": backbone, "lr": lr}, {"params": head, "lr": lr * 10}])
@@ -114,6 +121,8 @@ def main():
         optimizer = th.optim.Adam(model.parameters(), lr=lr)
     scheduler = th.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     loss_fn = nn.CrossEntropyLoss()
+    use_amp = device == "cuda"
+    scaler = th.amp.GradScaler("cuda", enabled=use_amp)
 
     os.makedirs("models", exist_ok=True)
     ckpt_path = os.path.join("models", name + ".pt")
@@ -125,9 +134,11 @@ def main():
         for images, labels in train_loader:
             images, labels = images.to(device), labels.to(device)
             optimizer.zero_grad()
-            loss = loss_fn(model(images), labels)
-            loss.backward()
-            optimizer.step()
+            with th.autocast(device_type="cuda", dtype=th.float16, enabled=use_amp):
+                loss = loss_fn(model(images), labels)
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
             running_loss += loss.item() * labels.size(0)
             seen += labels.size(0)
         scheduler.step()
@@ -138,6 +149,7 @@ def main():
         if val1 > best_val:
             best_val = val1
             th.save(model.state_dict(), ckpt_path)
+
 
     model.load_state_dict(th.load(ckpt_path, map_location=device))
     test1, test5 = evaluate(model, test_loader, device)
@@ -152,5 +164,5 @@ def main():
                     f"{best_val:.4f}", f"{test1:.4f}", f"{test5:.4f}"])
 
 
-if __name__ == "__main__":  
+if __name__ == "__main__":
     main()

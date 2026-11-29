@@ -11,12 +11,12 @@ from mcp.server.fastmcp import FastMCP
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "outputs"
-MODEL_PATH = BASE / "models" / "resnet18_pretrained_seed0.pt"
+MODEL_FILE = OUT / "model.txt"
+MODEL_PATH = BASE / (MODEL_FILE.read_text().strip() if MODEL_FILE.exists() else "models/resnet18_pretrained_seed0.pt")
 
 with open(OUT / "index.csv", encoding="utf-8") as f:
     ROWS = list(csv.DictReader(f))
 for r in ROWS:
-    r["path"] = r["path"].replace("\\", "/")  
     r["id"] = int(r["id"])
     r["confidence"] = float(r["confidence"])
     r["file"] = Path(r["path"]).stem
@@ -58,11 +58,11 @@ def run_model(path):
     from PIL import Image
     from torchvision import transforms
     sys.path.insert(0, str(BASE))
-    from train import MEAN, STD, build_model, get_device
+    from train import MEAN, STD, arch_from_path, build_model, get_device
 
     device = get_device()
     if _model is None:
-        _model = build_model(pretrained=False)
+        _model = build_model(pretrained=False, arch=arch_from_path(MODEL_PATH))
         _model.load_state_dict(th.load(MODEL_PATH, map_location=device))
         _model.to(device).eval()
     tf = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224),
@@ -104,10 +104,8 @@ def classify(image: str) -> dict:
     except ValueError as err:
         return {"error": str(err)}
     if probs is None:
-        if not MODEL_PATH.exists() or not (BASE / r["path"]).is_file():
-            # pas d'image (data/ absent) : prédiction déjà calculée dans index.csv
-            return {"image": short(r),
-                    "note": "image file not available locally: stored prediction from index.csv (no top-3)"}
+        if not MODEL_PATH.exists():
+            return {"image": short(r)}
         _, probs = run_model(BASE / r["path"])
     top = np.argsort(-probs)[:3]
     result = {"top3": [{"breed": CLASSES[i], "probability": round(float(probs[i]), 3)} for i in top]}
