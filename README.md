@@ -47,13 +47,13 @@ python mcp_server.py --test
 ```
 
 ## Output for the MCP tools
-- `index.csv`: `path, true_label, predicted_label, confidence`, one row per image
+- `index.csv`: `path, true_label, predicted_label, confidence, top2, top2_conf, top3, top3_conf`, one row per image
 - `embeddings.npy`: one 512-number row per image, same order as `index.csv`
 - `classes.json`: the 37 class names
 
 ## Chatbot (Ollama + MCP)
 
-The chatbot works directly with the files included in `outputs/` (no retraining and no dataset needed; without the images, `classify` returns the stored prediction instead of the top-3).
+The chatbot works directly with the files included in `outputs/` (no retraining and no dataset needed; without the images, `classify` returns the top-3 stored in `index.csv`).
 * 1-Ensure the Ollama application is running on your machine (on a Mac with Homebrew: `brew install ollama` then `brew services start ollama`).
 * 2-Download the default model "tools manager" (if you haven't already):
 ```

@@ -125,6 +125,11 @@ def classify(image: str) -> dict:
         return {"error": str(err)}
     if probs is None:
         if not MODEL_PATH.exists() or not (BASE / r["path"]).is_file():
+            if r.get("top3"):  # image not downloaded: use the top-3 stored by evaluate.py
+                stored = [(r["predicted_label"], r["confidence"]), (r["top2"], r["top2_conf"]),
+                          (r["top3"], r["top3_conf"])]
+                return {"top3": [{"breed": b, "probability": round(float(p), 3)} for b, p in stored],
+                        "image": short(r)}
             return {"image": short(r), "note": "Image file or model not available: only the stored "
                                                "prediction is given (no top-3)."}
         _, probs = run_model(BASE / r["path"])
