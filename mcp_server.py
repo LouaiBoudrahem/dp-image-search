@@ -31,20 +31,36 @@ _model = None
 mcp = FastMCP("pet-image-search")
 
 
+def _norm(s):
+    return str(s).lower().replace("_", " ").strip()
+
+
+def partial_matches(label):
+    """Breeds whose name contains the label (e.g. "terrier" -> the 5 terrier breeds)."""
+    q = _norm(label)
+    return [c for c in CLASSES if q and q in _norm(c)]
+
+
 def find_class(label):
-    norm = lambda s: s.lower().replace("_", " ").strip()
-    names = {norm(c): c for c in CLASSES}
-    q = norm(label)
+    """Exact name, else a unique partial match, else a fuzzy match.
+    Returns None when the label is unknown or ambiguous (several partial matches)."""
+    names = {_norm(c): c for c in CLASSES}
+    q = _norm(label)
     if q in names:
         return names[q]
-    partial = [c for n, c in names.items() if q in n]
+    partial = partial_matches(label)
     if len(partial) == 1:
         return partial[0]
+    if len(partial) > 1:  # ambiguous: do not guess, let the LLM choose
+        return None
     close = difflib.get_close_matches(q, names.keys(), n=1, cutoff=0.6)
     return names[close[0]] if close else None
 
 
 def unknown_class(label):
+    partial = partial_matches(label)
+    if len(partial) > 1:
+        return {"error": f"Ambiguous breed '{label}'. Did you mean one of: {', '.join(partial)}?"}
     return {"error": f"Unknown breed '{label}'. Known breeds: {', '.join(CLASSES)}"}
 
 
