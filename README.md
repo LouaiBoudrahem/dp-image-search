@@ -3,7 +3,10 @@
 Chatbot (LLM via Ollama + MCP server) that explores the Oxford-IIIT Pets images using a fine-tuned ResNet-18.
 
 ## Setup
+Python 3.10 or newer is required (the `mcp` package does not support 3.9). A virtual environment is recommended:
 ```
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install torch torchvision scikit-learn matplotlib numpy pillow ollama "mcp<2"
 ```
 (For an NVIDIA GPU, install the CUDA build of PyTorch from https://pytorch.org/get-started/locally/.)
@@ -13,18 +16,26 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 ```
 
 ## Image model
-- `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`.
-- `run_all.bat` runs all 6 runs (3 seeds pretrained + 3 seeds scratch).
+- `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`, `--arch resnet50`, `--no-augment` (ablation without data augmentation).
+- `run_all.bat` (Windows) or `./run_all.sh` (Mac/Linux) runs all 6 runs (3 seeds pretrained + 3 seeds scratch).
+- The dataset (~800 MB) is downloaded automatically into `data/` the first time.
 - Results go to `results.csv`, weights to `models/` (the 6 trained checkpoints, 3 seeds × pretrained/scratch, are included in the repository).
+- `outputs/summary.txt` also reports a pretrained ResNet-50 (92.7% top-1); its checkpoints are not in the repository yet, so the MCP server uses `models/resnet18_pretrained_seed0.pt` (see `outputs/model.txt`).
 
 To train the model:
 ```
 python train.py
 ```
 
-Generate database files for the chatbot:        
+Evaluate all checkpoints (metrics, baselines, figures) and regenerate the files used by the chatbot:
 ```
 python evaluate.py
+```
+These files are already included in `outputs/`, so this step is only needed after retraining.
+
+Check the MCP server and its 5 tools without any LLM:
+```
+python mcp_server.py --test
 ```
 
 ## Output for the MCP tools
@@ -34,8 +45,8 @@ python evaluate.py
 
 ## Chatbot (Ollama + MCP)
 
-Before running the chatbot, make sure you have generated the database files using evaluate.py as shown above.
-* 1-Ensure the Ollama application is running on your machine.
+The chatbot works directly with the files included in `outputs/` (no retraining and no dataset needed; without the images, `classify` returns the stored prediction instead of the top-3).
+* 1-Ensure the Ollama application is running on your machine (on a Mac with Homebrew: `brew install ollama` then `brew services start ollama`).
 * 2-Download the default model "tools manager" (if you haven't already):
 ```
 ollama pull qwen2.5:7b
