@@ -23,15 +23,27 @@ Tools:
 - find_similar(image, k): the k most similar images (embedding nearest neighbours).
 - filter_images(label, min_confidence, max_results): images predicted as a breed, with a minimum confidence (0-1, so 80% = 0.8). Also gives the total count.
 - count_by(label): number of images predicted per breed (empty label = all breeds).
-- most_confused(label): breeds the model confuses with a given breed (test set).
+- most_confused(label): breeds the model confuses with a given breed (test set). \
+Its field "most_confused_with" is the answer; "misclassified_examples" are ERRORS, never correct predictions.
 
 Rules:
 - An image is an id ("42"), a file name ("Abyssinian_1") or a file path.
 - Percentages must be converted to a 0-1 number.
-- Several tools can be chained: use the output of one tool as input of the next.
+- "How many" questions use count_by. Use filter_images only when the user gives a confidence \
+threshold or asks to see images; never invent a threshold.
+- A question with two parts needs two tool calls. Do not answer before the second call.
+- "this breed" / "cette race" in the second part means the breed found by the first tool, \
+not the breed of the question.
 - If a tool returns an error, tell the user and suggest a fix (e.g. valid breed names).
 - Answer in the language of the user, briefly, using the tool results. When asked "why", \
-give a short hypothesis (similar coat, colour, morphology) and say it is a hypothesis."""
+give a short hypothesis (similar coat, colour, morphology) and say it is a hypothesis.
+
+Examples of chaining:
+- "Which breed is the Keeshond most confused with? How many images of this breed were predicted?" \
+-> most_confused("Keeshond") returns most_confused_with = "Pomeranian" -> count_by("Pomeranian").
+- "Which breed is the Leonberger most confused with? Show images of this breed predicted above 85%." \
+-> most_confused("Leonberger") returns most_confused_with = X -> filter_images(X, 0.85).
+- "Classify image 7 and show the 2 most similar images." -> classify("7") -> find_similar("7", 2)."""
 
 
 def to_ollama_tools(mcp_tools):
