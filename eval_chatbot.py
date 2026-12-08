@@ -8,7 +8,8 @@ Pour chaque requête, on compare les appels d'outils du LLM aux appels attendus 
 Usage :
     python eval_chatbot.py                       # modèle local par défaut (qwen2.5:7b)
     python eval_chatbot.py --model llama3.1:8b --host http://HOTE_CRIL:11434
-Résultats : outputs/chatbot_eval_<modele>.csv et un résumé à l'écran.
+    python eval_chatbot.py --tests chatbot_tests_extra.json   # 12 requêtes de contrôle
+Résultats : outputs/chatbot_eval_<modele>.csv (ou ..._extra.csv) et un résumé à l'écran.
 """
 import argparse
 import asyncio
@@ -114,6 +115,8 @@ async def main():
     out = BASE / "outputs"
     out.mkdir(exist_ok=True)
     tag = args.model.replace(":", "_").replace("/", "_")
+    if Path(args.tests).stem != "chatbot_tests":  # e.g. chatbot_tests_extra.json -> ..._extra
+        tag += "_" + Path(args.tests).stem.replace("chatbot_tests_", "")
     with open(out / f"chatbot_eval_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
