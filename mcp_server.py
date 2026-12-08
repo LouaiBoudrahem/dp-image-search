@@ -17,6 +17,7 @@ MODEL_PATH = BASE / (MODEL_FILE.read_text().strip() if MODEL_FILE.exists() else 
 with open(OUT / "index.csv", encoding="utf-8") as f:
     ROWS = list(csv.DictReader(f))
 for r in ROWS:
+    r["path"] = r["path"].replace("\\", "/")  # index.csv may come from Windows
     r["id"] = int(r["id"])
     r["confidence"] = float(r["confidence"])
     r["file"] = Path(r["path"]).stem
@@ -89,6 +90,9 @@ def resolve_image(image):
         return r, EMB[r["id"]], None
     p = Path(s) if Path(s).is_absolute() else BASE / s
     if p.is_file():
+        if not MODEL_PATH.exists():
+            raise ValueError(f"Model file '{MODEL_PATH.relative_to(BASE)}' is missing: only images of the "
+                             f"collection (id or file name) can be used.")
         e, probs = run_model(p)
         return None, e, probs
     raise ValueError(f"Image '{image}' not found: give an id (0-{len(ROWS) - 1}), a file name like "
@@ -104,8 +108,9 @@ def classify(image: str) -> dict:
     except ValueError as err:
         return {"error": str(err)}
     if probs is None:
-        if not MODEL_PATH.exists():
-            return {"image": short(r)}
+        if not MODEL_PATH.exists() or not (BASE / r["path"]).is_file():
+            return {"image": short(r), "note": "Image file or model not available: only the stored "
+                                               "prediction is given (no top-3)."}
         _, probs = run_model(BASE / r["path"])
     top = np.argsort(-probs)[:3]
     result = {"top3": [{"breed": CLASSES[i], "probability": round(float(probs[i]), 3)} for i in top]}
