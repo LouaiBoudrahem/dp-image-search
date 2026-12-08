@@ -157,35 +157,61 @@ def find_similar(image: str, k: int = 5) -> dict:
             "similar": [{**short(ROWS[i]), "similarity": round(float(sim[i]), 3)} for i in best]}
 
 
+SPLITS = {"all": None, "test": "test", "train": "trainval", "trainval": "trainval"}
+
+
+def rows_of(split):
+    """Images of one part of the dataset. The model saw the trainval images during training
+    (98.6% correct there) but never the test images (89.9% correct): use "test" for honest statistics."""
+    key = str(split or "all").strip().lower()
+    if key not in SPLITS:
+        raise ValueError(f"Unknown split '{split}': use 'all', 'test' or 'train'.")
+    return ROWS if SPLITS[key] is None else [r for r in ROWS if r["split"] == SPLITS[key]]
+
+
 @mcp.tool()
-def filter_images(label: str, min_confidence: float = 0.0, max_results: int = 10) -> dict:
+def filter_images(label: str, min_confidence: float = 0.0, max_results: int = 10, split: str = "all") -> dict:
     """List images the model predicted as a given breed, with at least a minimum confidence.
     label: breed name (e.g. "Persian"). min_confidence: 0 to 1, e.g. 0.8 for 80% (default 0).
-    max_results: how many examples to list (default 10). Also returns the total count."""
+    max_results: how many examples to list (default 10). split: "all" (default), or "test" for images
+    the model never saw during training. Also returns the total count and how many are really that breed."""
     c = find_class(label)
     if c is None:
         return unknown_class(label)
+    try:
+        rows = rows_of(split)
+    except ValueError as err:
+        return {"error": str(err)}
     m = float(min_confidence)
     if m > 1:
         m /= 100
-    hits = [r for r in ROWS if r["predicted_label"] == c and r["confidence"] >= m]
+    hits = [r for r in rows if r["predicted_label"] == c and r["confidence"] >= m]
     hits.sort(key=lambda r: -r["confidence"])
-    return {"breed": c, "min_confidence": m, "count": len(hits),
+    return {"breed": c, "split": str(split or "all").lower(), "min_confidence": m, "count": len(hits),
+            "correct_count": sum(r["true_label"] == c for r in hits),
             "examples": [short(r) for r in hits[:max(1, int(max_results))]]}
 
 
 @mcp.tool()
-def count_by(label: str = "") -> dict:
+def count_by(label: str = "", split: str = "all") -> dict:
     """Count how many images the model predicted for each breed.
-    label: a breed name to get only that breed's count, or empty for all 37 breeds."""
-    counts = Counter(r["predicted_label"] for r in ROWS)
+    label: a breed name to get only that breed's count, or empty for all 37 breeds.
+    split: "all" (default), or "test" for images the model never saw during training."""
+    try:
+        rows = rows_of(split)
+    except ValueError as err:
+        return {"error": str(err)}
+    counts = Counter(r["predicted_label"] for r in rows)
     if label:
         c = find_class(label)
         if c is None:
             return unknown_class(label)
-        return {"breed": c, "predicted_count": counts[c],
-                "true_count": sum(r["true_label"] == c for r in ROWS), "total_images": len(ROWS)}
-    return {"total_images": len(ROWS), "predicted_counts": dict(counts.most_common())}
+        return {"breed": c, "split": str(split or "all").lower(), "predicted_count": counts[c],
+                "true_count": sum(r["true_label"] == c for r in rows),
+                "correct_count": sum(r["true_label"] == c and r["predicted_label"] == c for r in rows),
+                "total_images": len(rows)}
+    return {"split": str(split or "all").lower(), "total_images": len(rows),
+            "predicted_counts": dict(counts.most_common())}
 
 
 @mcp.tool()
@@ -219,6 +245,8 @@ def self_test():
     for name, call in [
         ("count_by('pug')", lambda: count_by("pug")),
         ("filter_images('persian', 0.9, 3)", lambda: filter_images("persian", 0.9, 3)),
+        ("count_by('pug', split='test')", lambda: count_by("pug", split="test")),
+        ("count_by('terrier')  [ambiguous]", lambda: count_by("terrier")),
         (f"find_similar('{first}', 3)", lambda: find_similar(first, 3)),
         ("most_confused('staffordshire')", lambda: most_confused("staffordshire")),
         (f"classify('{first}')", lambda: classify(first)),
