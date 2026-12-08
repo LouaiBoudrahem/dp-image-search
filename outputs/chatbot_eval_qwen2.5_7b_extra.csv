@@ -1,0 +1,56 @@
+id,query,chain,expected,called,tools_ok,args_ok,answer
+1,Avec quelle race le modèle confond-il le plus l'American Pit Bull Terrier ? Combien d'images de cette race a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""American Pit Bull Terrier""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Staffordshire Bull Terrier""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""American Pit Bull Terrier""}}]",False,False,"Le modèle confond le plus l'American Pit Bull Terrier avec le Staffordshire Bull Terrier. Il y a 100 images de l'American Pit Bull Terrier dans le jeu de test, et le modèle a prédit 15 images de cette race comme étant du Staffordshire Bull Terrier avec une confiance supérieure à 80%. 
+
+Combien d'images de cette race a-t-il prédites ? Le modèle a prédit 100 images d'American Pit Bull Terrier."
+2,Avec quoi le modèle confond-il surtout le Persian ? Montre-moi des images de cette race prédites avec plus de 95 % de confiance.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Persian""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Maine Coon"", ""min_confidence"": 0.95}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Persian""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Maine Coon"", ""min_confidence"": 0.95}}]",True,True,"Le modèle confond surtout le Persian avec le Maine Coon. Voici des images de la race de chat Maine Coon prédites avec plus de 95% de confiance :
+
+1. Image ID: 5692, Fichier: Maine_Coon_28
+2. Image ID: 5693, Fichier: Maine_Coon_29
+3. Image ID: 5737, Fichier: Maine_Coon_76
+4. Image ID: 1040, Fichier: Maine_Coon_149
+5. Image ID: 2859, Fichier: Maine_Coon_186
+6. Image ID: 2879, Fichier: Maine_Coon_210
+7. Image ID: 5706, Fichier: Maine_Coon_41
+8. Image ID: 1010, Fichier: Maine_Coon_115
+9. Image ID: 2853, Fichier: Maine_Coon_175
+10. Image ID: 2855, Fichier: Maine_Coon_17
+
+Ces images ont été prédites avec une très haute confiance en tant que Maine Coon."
+3,"Quelle race est le plus souvent confondue avec le Chihuahua, et combien d'images de cette race le modèle a-t-il prédites ?",True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Chihuahua""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Miniature Pinscher""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Chihuahua""}}]",False,False,"Le Chihuahua est le plus souvent confondu avec le Miniature Pinscher. Le modèle a prédit environ 100 images de Miniature Pinscher.
+
+Pour combien d'images de cette race le modèle a-t-il prédites ? La réponse est 100 images."
+4,Le Russian Blue est confondu avec quelle race en priorité ? Donne-moi des exemples de cette race prédits à plus de 80 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Russian Blue""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""British Shorthair"", ""min_confidence"": 0.8}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Russian Blue""}}]",False,False,"Le Russian Blue est confondu en priorité avec la race British Shorthair. Voici quelques exemples de cette race prédits avec une confiance supérieure à 80% :
+
+1. Image ID: 6377, Fichier: Russian_Blue_221, Prédiction: Bombay (0.834)
+2. Image ID: 6378, Fichier: Russian_Blue_222, Prédiction: Bombay (0.968)"
+5,Classe l'image Boxer_10 puis trouve les 4 images qui lui ressemblent le plus.,True,"[{""tool"": ""classify"", ""args"": {""image"": ""Boxer_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""Boxer_10"", ""k"": 4}}]","[{""tool"": ""classify"", ""args"": {""image"": ""Boxer_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""Boxer_10"", ""k"": 4}}]",True,True,"L'image Boxer_10 a été classée avec une grande confiance comme un Boxer (0.971 de probabilité). Les 4 images les plus similaires à Boxer_10 sont:
+1. Boxer_140
+2. American_Bulldog_54
+3. Boxer_89
+4. Boxer_24
+
+Ces images ressemblent fortement à un Boxer, avec des similarités respectives de 89.4%, 89.3%, 89.3% et 88.8%."
+6,Avec quelle race le Havanese est-il le plus confondu ? Combien d'images de cette race ont été prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Havanese""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Wheaten Terrier""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Havanese""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Wheaten Terrier""}}]",True,True,Le Wheaten Terrier a été prédit dans 203 images parmi les 7349 images du jeu de données.
+7,"Quelle race le modèle prédit-il pour Chihuahua_10, et combien d'images de cette race a-t-il prédites en tout ?",True,"[{""tool"": ""classify"", ""args"": {""image"": ""Chihuahua_10""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Chihuahua""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""Chihuahua_10""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Chihuahua""}}]",True,True,"Le modèle prédit que l'image ""Chihuahua_10"" est une Chihuahua avec une confiance de 71.2%. En tout, il y a 186 images prédites comme étant des Chihuahuas."
+8,Avec quelle race le modèle confond-il le plus le Boxer ? Montre ensuite des images de cette race prédites avec plus de 90 % de confiance.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Boxer""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""American Bulldog"", ""min_confidence"": 0.9}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Boxer""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""American Bulldog"", ""min_confidence"": 0.9}}]",True,True,"Voici des images d'American Bulldog prédites avec plus de 90% de confiance :
+
+1. Image ID 3871 : ""american_bulldog_94"" avec une confiance de 1.0.
+2. Image ID 93 : ""american_bulldog_13"" avec une confiance de 1.0.
+3. Image ID 1921 : ""american_bulldog_179"" avec une confiance de 0.999.
+4. Image ID 69 : ""american_bulldog_118"" avec une confiance de 0.999.
+5. Image ID 96 : ""american_bulldog_142"" avec une confiance de 0.999.
+6. Image ID 3877 : ""american_bulldog_9"" avec une confiance de 0.999.
+7. Image ID 4477 : ""boxer_200"" avec une confiance de 0.998 (mais c'est en réalité un Boxer).
+8. Image ID 89 : ""american_bulldog_136"" avec une confiance de 0.998.
+9. Image ID 60 : ""american_bulldog_10"" avec une confiance de 0.998.
+10. Image ID 1922 : ""american_bulldog_180"" avec une confiance de 0.998.
+
+Ces images ont été prédites avec une très haute confiance en tant qu'American Bulldog."
+9,Combien d'images de Beagle le modèle a-t-il prédites ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Beagle""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Beagle""}}]",True,True,Le modèle a prédit 213 images de Beagle.
+10,Combien de Bombay y a-t-il selon le modèle ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Bombay""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Bombay""}}]",True,True,Le modèle a prédit 189 images comme étant des Bombay.
+11,Combien d'images de Samoyed le modèle a-t-il prédites avec plus de 70 % de confiance ?,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Samoyed"", ""min_confidence"": 0.7}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Samoyed"", ""min_confidence"": 0.7}}]",True,True,Le modèle a prédit 193 images de Samoyed avec plus de 70% de confiance.
+12,Montre les 4 images les plus proches de Birman_10.,False,"[{""tool"": ""find_similar"", ""args"": {""image"": ""Birman_10"", ""k"": 4}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""Birman_10"", ""k"": 4}}]",True,True,"Les 4 images les plus proches de Birman_10 sont:
+1. Birman_140
+2. Birman_190
+3. Birman_186
+4. Birman_6"
