@@ -75,7 +75,7 @@ def run_model(path):
     from PIL import Image
     from torchvision import transforms
     sys.path.insert(0, str(BASE))
-    from train import MEAN, STD, arch_from_path, build_model, get_device
+    from train import MEAN, STD, arch_from_path, build_model, get_device, get_head, set_head
 
     device = get_device()
     if _model is None:
@@ -86,10 +86,10 @@ def run_model(path):
                              transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
     x = tf(Image.open(path).convert("RGB")).unsqueeze(0).to(device)
     with th.no_grad():
-        fc = _model.fc
-        _model.fc = th.nn.Identity()
+        fc = get_head(_model)
+        set_head(_model, th.nn.Identity())
         e = _model(x)
-        _model.fc = fc
+        set_head(_model, fc)
         p = fc(e).softmax(dim=1)[0].cpu().numpy()
     e = e[0].cpu().numpy()
     return e / (np.linalg.norm(e) + 1e-8), p
