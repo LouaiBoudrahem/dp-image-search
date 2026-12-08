@@ -156,10 +156,12 @@ def main():
     splits = ["trainval"] * len(trainval) + ["test"] * len(test)
     np.save("outputs/embeddings.npy", emb.astype(np.float32))
     with open("outputs/index.csv", "w", encoding="utf-8") as f:
-        f.write("id,path,split,true_label,predicted_label,confidence\n")
+        # top2/top3 let the classify tool give the 3 most likely breeds even without the images
+        f.write("id,path,split,true_label,predicted_label,confidence,top2,top2_conf,top3,top3_conf\n")
         for i in range(len(paths)):
-            k = probs[i].argmax()
-            f.write(f"{i},{paths[i]},{splits[i]},{classes[y[i]]},{classes[k]},{probs[i, k]:.4f}\n")
+            k, k2, k3 = np.argsort(-probs[i])[:3]
+            f.write(f"{i},{paths[i]},{splits[i]},{classes[y[i]]},{classes[k]},{probs[i, k]:.4f},"
+                    f"{classes[k2]},{probs[i, k2]:.4f},{classes[k3]},{probs[i, k3]:.4f}\n")
     with open("outputs/model.txt", "w", encoding="utf-8") as f:
         f.write(args.best.replace("\\", "/"))
     with open("outputs/classes.json", "w", encoding="utf-8") as f:
