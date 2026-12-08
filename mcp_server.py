@@ -96,7 +96,7 @@ def run_model(path):
 
 
 def resolve_image(image):
-    s = str(image).strip()
+    s = str(image).strip().strip("'\"").replace("\\", "/")  # Windows paths and quoted names
     if s.isdigit() and int(s) < len(ROWS):
         r = ROWS[int(s)]
         return r, EMB[r["id"]], None
