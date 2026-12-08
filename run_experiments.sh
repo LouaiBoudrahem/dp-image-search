@@ -2,7 +2,8 @@
 # Experiments requested by the peer reviews (hyperparameters, clean ablations, other architectures).
 # Checkpoints go to models/experiments/ (not in git), one line per run in results_experiments.csv,
 # and the learning curve of each run in outputs/history/<run>.csv.
-# A run whose checkpoint already exists is skipped, so the script can be stopped and restarted.
+# A run already listed in results_experiments.csv is skipped, so the script can be stopped and restarted
+# (an interrupted run is started again from the beginning).
 # Then: python evaluate_experiments.py
 set -u
 cd "$(dirname "$0")"
@@ -21,7 +22,7 @@ run() {  # run <tag> <seed> [train.py options...]
     prev=$a
   done
   local name="${arch}_${pre}${noaug}${tag}_seed${seed}"
-  if [ -f "$OUT/$name.pt" ]; then echo "skip $name"; return; fi
+  if grep -q "^$name," results_experiments.csv 2>/dev/null; then echo "skip $name"; return; fi
   echo "=== $name ($(date +%H:%M))"
   "$PYTHON" train.py --seed "$seed" --tag "$tag" --out-dir "$OUT" --results results_experiments.csv "$@"
 }
