@@ -1,1 +1,1 @@
-models/resnet50_pretrained_seed0.pt
+models/resnet18_pretrained_seed0.pt
