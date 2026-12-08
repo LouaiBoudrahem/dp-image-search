@@ -7,13 +7,21 @@ Python 3.10 or newer is required (the `mcp` package does not support 3.9). A vir
 ```
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install torch torchvision scikit-learn matplotlib numpy pillow ollama "mcp<2"
+pip install -r requirements.txt
 ```
+(`requirements.txt` lists: torch torchvision scikit-learn matplotlib numpy pillow ollama "mcp<2", with the versions we tested.)
 (For an NVIDIA GPU, install the CUDA build of PyTorch from https://pytorch.org/get-started/locally/.)
 or
 ```
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 ```
+
+## Dataset
+[Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/): 7,349 images of 37 cat and dog breeds
+(3,680 trainval, 3,669 test), loaded with `torchvision.datasets.OxfordIIITPet`.
+License: [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+for research and commercial use; the copyright of the images remains with their owners.
+Size: about 800 MB, small enough to fine-tune a ResNet-18 on a laptop.
 
 ## Image model
 - `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`, `--arch resnet50`, `--no-augment` (ablation without data augmentation).
@@ -39,13 +47,13 @@ python mcp_server.py --test
 ```
 
 ## Output for the MCP tools
-- `index.csv`: `path, true_label, predicted_label, confidence`, one row per image
+- `index.csv`: `path, true_label, predicted_label, confidence, top2, top2_conf, top3, top3_conf`, one row per image
 - `embeddings.npy`: one 512-number row per image, same order as `index.csv`
 - `classes.json`: the 37 class names
 
 ## Chatbot (Ollama + MCP)
 
-The chatbot works directly with the files included in `outputs/` (no retraining and no dataset needed; without the images, `classify` returns the stored prediction instead of the top-3).
+The chatbot works directly with the files included in `outputs/` (no retraining and no dataset needed; without the images, `classify` returns the top-3 stored in `index.csv`).
 * 1-Ensure the Ollama application is running on your machine (on a Mac with Homebrew: `brew install ollama` then `brew services start ollama`).
 * 2-Download the default model "tools manager" (if you haven't already):
 ```
