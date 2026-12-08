@@ -186,19 +186,25 @@ def count_by(label: str = "") -> dict:
 @mcp.tool()
 def most_confused(label: str) -> dict:
     """Show which breeds the model confuses most with a given breed, on the test images.
-    label: breed name. Returns the breeds it gets mistaken for, in both directions, with example images."""
+    label: breed name. Returns "most_confused_with" (the single breed to use in a follow-up tool call),
+    the breeds it gets mistaken for in both directions, and a few misclassified images."""
     c = find_class(label)
     if c is None:
         return unknown_class(label)
     test = [r for r in ROWS if r["split"] == "test"]
     as_other = [r for r in test if r["true_label"] == c and r["predicted_label"] != c]
     others_as = [r for r in test if r["predicted_label"] == c and r["true_label"] != c]
+    mistaken_for = Counter(r["predicted_label"] for r in as_other).most_common(5)
+    confused_with_it = Counter(r["true_label"] for r in others_as).most_common(5)
+    top = (mistaken_for or confused_with_it or [(None, 0)])[0][0]
     return {
         "breed": c,
+        "most_confused_with": top,
         "test_images_of_breed": sum(r["true_label"] == c for r in test),
-        "mistaken_for": dict(Counter(r["predicted_label"] for r in as_other).most_common(5)),
-        "confused_with_it": dict(Counter(r["true_label"] for r in others_as).most_common(5)),
-        "example_errors": [short(r) for r in (as_other + others_as)[:5]],
+        "mistaken_for": dict(mistaken_for),
+        "confused_with_it": dict(confused_with_it),
+        # misclassified images only: NOT images correctly predicted as a breed (use filter_images for that)
+        "misclassified_examples": [short(r) for r in (as_other + others_as)[:5]],
     }
 
 
