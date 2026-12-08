@@ -7,8 +7,9 @@ Python 3.10 or newer is required (the `mcp` package does not support 3.9). A vir
 ```
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install torch torchvision scikit-learn matplotlib numpy pillow ollama "mcp<2"
+pip install -r requirements.txt
 ```
+(`requirements.txt` lists: torch torchvision scikit-learn matplotlib numpy pillow ollama "mcp<2", with the versions we tested.)
 (For an NVIDIA GPU, install the CUDA build of PyTorch from https://pytorch.org/get-started/locally/.)
 or
 ```
