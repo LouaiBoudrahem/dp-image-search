@@ -16,6 +16,13 @@ or
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 ```
 
+## Dataset
+[Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/): 7,349 images of 37 cat and dog breeds
+(3,680 trainval, 3,669 test), loaded with `torchvision.datasets.OxfordIIITPet`.
+License: [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+for research and commercial use; the copyright of the images remains with their owners.
+Size: about 800 MB, small enough to fine-tune a ResNet-18 on a laptop.
+
 ## Image model
 - `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`, `--arch resnet50`, `--no-augment` (ablation without data augmentation).
 - `run_all.bat` (Windows) or `./run_all.sh` (Mac/Linux) runs all 6 runs (3 seeds pretrained + 3 seeds scratch).
