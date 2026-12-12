@@ -9,6 +9,9 @@ set -u
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
 OUT=models/experiments
+# Short version (about 3 h): QUICK=1 ./run_experiments.sh  -> seed 0 only, without ConvNeXt-Tiny
+SEEDS="0 1 2"; ARCHS_EXTRA="mobilenet_v3_large efficientnet_b0 convnext_tiny"
+if [ "${QUICK:-0}" = 1 ]; then SEEDS="0"; ARCHS_EXTRA="mobilenet_v3_large efficientnet_b0"; fi
 
 run() {  # run <tag> <seed> [train.py options...]
   local tag=$1 seed=$2; shift 2
@@ -31,9 +34,9 @@ run() {  # run <tag> <seed> [train.py options...]
 run _ref 0
 run _ref 0 --scratch
 # 2. Clean ablation of pre-training: from scratch with exactly the pre-trained protocol
-for s in 0 1 2; do run _sameproto $s --scratch --epochs 10 --lr 1e-4 --head-lr-mult 10; done
+for s in $SEEDS; do run _sameproto $s --scratch --epochs 10 --lr 1e-4 --head-lr-mult 10; done
 # 3. Ablation of data augmentation
-for s in 0 1 2; do run "" $s --no-augment; done
+for s in $SEEDS; do run "" $s --no-augment; done
 # 4. Hyperparameters, one at a time (seed 0)
 run _lr1e-3 0 --lr 1e-3
 run _lr1e-5 0 --lr 1e-5
@@ -42,11 +45,11 @@ run _bs64 0 --batch-size 64
 run _ls0.1 0 --label-smoothing 0.1
 run _wd0.05 0 --weight-decay 0.05
 # 5. Other pre-trained architectures, same protocol
-for a in mobilenet_v3_large efficientnet_b0 convnext_tiny; do
-  for s in 0 1 2; do run "" $s --arch $a; done
+for a in $ARCHS_EXTRA; do
+  for s in $SEEDS; do run "" $s --arch $a; done
 done
 # 6. Seeds 1 and 2 for the hyperparameter runs (mean ± std)
-for s in 1 2; do
+[ "${QUICK:-0}" = 1 ] || for s in 1 2; do
   run _ref $s
   run _lr1e-3 $s --lr 1e-3
   run _lr1e-5 $s --lr 1e-5
