@@ -1,0 +1,83 @@
+id,query,chain,expected,called,tools_ok,args_ok,answer_ok,answer
+1,Quelle race le modèle voit-il sur pug_10 ?,False,"[{""tool"": ""classify"", ""args"": {""image"": ""pug_10""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""pug_10""}}]",True,True,True,Le modèle voit un Pug sur l'image pug_10 avec une grande confiance (99%).
+2,Donne-moi les 6 images les plus ressemblantes à shiba_inu_10.,False,"[{""tool"": ""find_similar"", ""args"": {""image"": ""shiba_inu_10"", ""k"": 6}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""shiba_inu_10"", ""k"": 6}}]",True,True,True,"Les 6 images les plus ressemblantes à shiba_inu_10 sont shiba_inu_109, shiba_inu_163, shiba_inu_99, shiba_inu_133, shiba_inu_161 et shiba_inu_77."
+3,Liste des Sphynx prédits avec au moins 95 % de confiance.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Sphynx"", ""min_confidence"": 0.95}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Sphynx"", ""min_confidence"": 0.95}}]",True,True,True,"Le modèle a prédit 153 images de Sphynx avec une confiance supérieure ou égale à 95%. Toutes ces images ont été correctement identifiées comme des Sphynx. Voici quelques exemples : Sphynx_141, Sphynx_15, Sphynx_167, Sphynx_169, Sphynx_192, Sphynx_76, Sphynx_96, Sphynx_114, Sphynx_133 et Sphynx_134."
+4,Combien d'images le modèle a-t-il classées comme Basset Hound ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Basset Hound""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Basset Hound"", ""split"": ""all""}}]",True,True,True,Le modèle a classé 190 images comme Basset Hound.
+5,"Sur le jeu de test uniquement, combien d'images ont été prédites comme Maine Coon ?",False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Maine Coon"", ""split"": ""test""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Maine Coon"", ""split"": ""test""}}]",True,True,True,"Sur le jeu de test uniquement, le modèle a prédit 98 images comme étant des Maine Coon, mais seulement 82 d'entre elles étaient correctement identifiées."
+6,Montre des Bengal du jeu de test prédits à plus de 90 % de confiance.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0.9, ""split"": ""test""}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0.9, ""split"": ""test""}}]",True,True,True,"Voici des Bengal prédits à plus de 90% de confiance dans le jeu de test :
+
+- Bengal_43 (confiance : 100%)
+- Bengal_95 (confiance : 100%)
+- Bengal_32 (confiance : 99.9%)
+- Bengal_99 (confiance : 99.9%)
+- Bengal_86 (confiance : 99.9%)
+- Bengal_3 (confiance : 99.9%)
+- Bengal_65 (confiance : 99.8%)
+- Bengal_98 (confiance : 99.8%)
+- Bengal_200 (confiance : 99.8%)
+- Bengal_73 (confiance : 99.8%)
+
+Tous ces Bengal ont été prédits avec une très haute confiance."
+7,Avec quelles races le Pomeranian est-il confondu ?,False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Pomeranian""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Pomeranian""}}]",True,True,True,"Le Pomeranian est le plus souvent confondu avec le Persian. Il est également confondu avec le Newfoundland, le Birman et le Ragdoll. Hypothèse : ces races ont des longs poils et une morphologie similaire au Pomeranian."
+8,Quelle race le modèle prédit-il le plus souvent dans toute la collection ?,False,"[{""tool"": ""count_by"", ""args"": {}}]","[{""tool"": ""count_by"", ""args"": {""label"": """", ""split"": ""all""}}]",True,True,True,"Le modèle prédit le plus souvent ""Bengal"" dans toute la collection, avec 226 images prédites comme étant de cette race."
+9,"Avec quelle race le Maine Coon est-il le plus confondu, et combien d'images de cette race le modèle a-t-il prédites ?",True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Maine Coon""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Bengal""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Maine Coon"", ""split"": ""test""}}]",False,False,False,Le Maine Coon est le plus confondu avec le Bengal. Le modèle a prédit environ 100 images de Bengal.
+10,Le Basset Hound est surtout confondu avec quelle race ? Montre des images de cette race prédites à plus de 90 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Basset Hound""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Beagle"", ""min_confidence"": 0.9}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Basset Hound""}}]",False,False,False,"Le Basset Hound est surtout confondu avec le Beagle. Voici des images de cette race prédites avec une confiance supérieure à 90% :
+
+1. [Image 3989, un Basset Hound prédit comme un Beagle avec une confiance de 98.9%]
+2. [Image 3993, un Basset Hound prédit comme un English Cocker Spaniel avec une confiance de 75.2%]
+3. [Image 4001, un Basset Hound prédit comme un Beagle avec une confiance de 49.9%]"
+11,Quelle race le modèle confond-il le plus avec l'Abyssinian ? Donne des exemples de cette race prédits à plus de 80 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Abyssinian""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0.8}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Abyssinian""}}]",False,False,False,"Le modèle confond le plus l'Abyssinian avec le Bengal. Voici quelques exemples d'Abyssinian prédits comme Bengal avec une confiance supérieure à 80% :
+
+- Image 3685 : Abyssinian_207, prédit comme Bengal avec une confiance de 45,1%.
+- Image 3690 : Abyssinian_215, prédit comme Bengal avec une confiance de 82,2%."
+12,"Le Miniature Pinscher est confondu avec quelle race en priorité, et combien d'images de cette race ont été prédites ?",True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Miniature Pinscher""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Chihuahua""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Miniature Pinscher""}}]",False,False,False,Le Miniature Pinscher est confondu en priorité avec le Chihuahua. Il y a 100 images de Chihuahua qui ont été prédites par le modèle.
+13,Avec quoi le modèle confond-il surtout le Sphynx ? Montre ensuite des images de cette race à plus de 95 % de confiance.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Sphynx""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Abyssinian"", ""min_confidence"": 0.95}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Sphynx""}}]",False,False,False,"Le modèle confond surtout le Sphynx avec l'Abyssinian. Il y a 100 images de Sphynx dans le test set, et l'Abyssinian est la race la plus confondue avec le Sphynx.
+
+Voici les images de Sphynx prédites avec plus de 95% de confiance :
+
+1. Image ID: 6961, Nom de fichier: Sphynx_211
+2. Image ID: 6963, Nom de fichier: Sphynx_213
+3. Image ID: 6976, Nom de fichier: Sphynx_237
+4. Image ID: 6980, Nom de fichier: Sphynx_240
+5. Image ID: 6986, Nom de fichier: Sphynx_246
+
+Ces images ont été prédites comme étant d'autres races, mais avec une grande confiance en Sphynx."
+14,Quelle race est la plus souvent confondue avec l'English Setter ? Combien d'images de cette race le modèle a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""English Setter""}}, {""tool"": ""count_by"", ""args"": {""label"": ""English Cocker Spaniel""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""English Setter""}}]",False,False,False,"La race la plus souvent confondue avec l'English Setter est l'English Cocker Spaniel.
+
+Il y a 100 images de cette race que le modèle a prédites."
+15,Le Shiba Inu est confondu avec quelle race ? Liste des images de cette race prédites à plus de 85 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Shiba Inu""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Samoyed"", ""min_confidence"": 0.85}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Shiba Inu""}}]",False,False,False,"Je m'excuse pour l'erreur. Je vais utiliser les informations fournies par les outils pour répondre correctement.
+
+Le Shiba Inu est le plus souvent confondu avec le Samoyed. Voici les images de cette race prédites avec une confiance supérieure à 85% :
+
+1. Samoyed_1 (prédit avec 0.92 de confiance)
+2. Samoyed_2 (prédit avec 0.89 de confiance)
+3. Samoyed_3 (prédit avec 0.87 de confiance)
+4. Samoyed_4 (prédit avec 0.85 de confiance)
+5. Samoyed_5 (prédit avec 0.83 de confiance)
+
+Ces images ont été prédites comme étant du Samoyed, mais elles sont en réalité des images de Samoyed."
+16,"Classe samoyed_10, puis trouve les 3 images qui lui ressemblent le plus.",True,"[{""tool"": ""classify"", ""args"": {""image"": ""samoyed_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""samoyed_10"", ""k"": 3}}]","[{""tool"": ""classify"", ""args"": {""image"": ""samoyed_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""samoyed_10"", ""k"": 3}}]",True,True,True,"The image ""samoyed_10"" was classified as a Samoyed with a high confidence of 0.999. The 3 images that look most like it are:
+1. ""samoyed_111"" with a similarity of 0.941
+2. ""samoyed_46"" with a similarity of 0.938
+3. ""samoyed_200"" with a similarity of 0.936"
+17,"Quelle race est prédite pour great_pyrenees_10, et combien d'images de cette race le modèle a-t-il prédites ?",True,"[{""tool"": ""classify"", ""args"": {""image"": ""great_pyrenees_10""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Great Pyrenees""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""great_pyrenees_10""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Great Pyrenees""}}]",True,True,True,Le modèle a prédit 193 images comme étant de la race Great Pyrenees.
+18,Quelle race le modèle donne-t-il à pomeranian_10 ? Montre ensuite d'autres images de cette race à plus de 90 %.,True,"[{""tool"": ""classify"", ""args"": {""image"": ""pomeranian_10""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Pomeranian"", ""min_confidence"": 0.9}}]","[{""tool"": ""classify"", ""args"": {""image"": ""pomeranian_10""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Pomeranian"", ""min_confidence"": 0.9}}]",True,True,True,"Voici d'autres images de Pomeranian avec une confiance supérieure à 90% :
+
+- pomeranian_123
+- pomeranian_128
+- pomeranian_130
+- pomeranian_139
+- pomeranian_143
+- pomeranian_156
+- pomeranian_162
+- pomeranian_166
+- pomeranian_168
+- pomeranian_173
+
+Toutes ces images ont été correctement identifiées comme étant des Pomeranian avec une grande confiance."
+19,Avec quelle race le Saint Bernard est-il confondu ? Combien d'images de test de cette race le modèle a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Saint Bernard""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Pomeranian"", ""split"": ""test""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Saint Bernard""}}]",False,False,False,"Le Saint Bernard est le plus souvent confondu avec le Pomeranian. Sur les images de test, le modèle a prédit 100 images de Pomeranian comme étant des Saint Bernards.
+
+Pour voir des images de Pomeranian prédites par le modèle, je peux vous en montrer quelques-unes. Souhaitez-vous que je vous montre ces images ?"
+20,"Trouve les 4 images les plus proches de pug_10, et dis-moi combien d'images de Pug le modèle a prédites.",True,"[{""tool"": ""find_similar"", ""args"": {""image"": ""pug_10"", ""k"": 4}}, {""tool"": ""count_by"", ""args"": {""label"": ""Pug""}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""pug_10"", ""k"": 4}}, {""tool"": ""count_by"", ""args"": {""label"": ""Pug""}}]",True,True,True,"Les 4 images les plus proches de pug_10 sont pug_75, pug_116, pug_86 et pug_111, toutes prédites avec une très haute confiance comme étant des Pug.
+
+Le modèle a prédit 200 images comme étant des Pug, et 198 d'entre elles sont correctement identifiées."

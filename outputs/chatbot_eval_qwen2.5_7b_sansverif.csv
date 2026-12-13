@@ -1,0 +1,95 @@
+id,query,chain,expected,called,tools_ok,args_ok,answer_ok,answer
+1,Quelle est la race de l'image Abyssinian_100 selon le modèle ?,False,"[{""tool"": ""classify"", ""args"": {""image"": ""Abyssinian_100""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""Abyssinian_100""}}]",True,True,True,"Selon le modèle, l'image Abyssinian_100 est classée comme une Abyssinian avec une grande confiance de 99.5%."
+2,Donne-moi les 3 races les plus probables pour beagle_12.,False,"[{""tool"": ""classify"", ""args"": {""image"": ""beagle_12""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""beagle_12""}}]",True,True,True,"Les trois races les plus probables pour l'image beagle_12 sont : 
+1. Beagle avec une probabilité de 97.9%
+2. Basset Hound avec une probabilité de 0.6%
+3. Shiba Inu avec une probabilité de 0.5%"
+3,Classe l'image numéro 42.,False,"[{""tool"": ""classify"", ""args"": {""image"": ""42""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""42""}}]",True,True,True,The image number 42 is predicted to be an Abyssinian with a high confidence of 99.8%.
+4,Montre-moi les 5 images les plus proches de Bengal_10.,False,"[{""tool"": ""find_similar"", ""args"": {""image"": ""Bengal_10"", ""k"": 5}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""Bengal_10"", ""k"": 5}}]",True,True,True,"Voici les 5 images les plus proches de Bengal_10 :
+
+1. Bengal_27
+2. Bengal_65
+3. Bengal_4
+4. Bengal_39
+5. Bengal_182
+
+Toutes ces images sont également classées comme Bengal avec une très haute confiance."
+5,Trouve les 3 images qui ressemblent le plus à Persian_10.,False,"[{""tool"": ""find_similar"", ""args"": {""image"": ""Persian_10"", ""k"": 3}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""Persian_10"", ""k"": 3}}]",True,True,True,"Les 3 images les plus similaires à Persian_10 sont:
+1. Persian_11 avec une similarité de 98.3%
+2. Persian_14 avec une similarité de 95.0%
+3. Persian_13 avec une similarité de 94.6%"
+6,Quelles sont les 8 photos les plus similaires à l'image 42 ?,False,"[{""tool"": ""find_similar"", ""args"": {""image"": ""42"", ""k"": 8}}]","[{""tool"": ""find_similar"", ""args"": {""image"": ""42"", ""k"": 8}}]",True,True,True,"Les 8 photos les plus similaires à l'image 42 sont les suivantes :
+
+1. Image 1871 (""Abyssinian_172"") avec une similarité de 0.889.
+2. Image 47 (""Abyssinian_143"") avec une similarité de 0.889.
+3. Image 26 (""Abyssinian_124"") avec une similarité de 0.887.
+4. Image 44 (""Abyssinian_140"") avec une similarité de 0.884.
+5. Image 16 (""Abyssinian_115"") avec une similarité de 0.881.
+6. Image 31 (""Abyssinian_129"") avec une similarité de 0.880.
+7. Image 34 (""Abyssinian_131"") avec une similarité de 0.876.
+8. Image 35 (""Abyssinian_132"") avec une similarité de 0.872."
+7,Montre-moi des chats persans prédits avec plus de 90 % de confiance.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Persian"", ""min_confidence"": 0.9}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Persian"", ""min_confidence"": 0.9, ""max_results"": 10}}]",True,True,True,"Voici des chats persans prédits avec plus de 90% de confiance :
+
+1. Image ID 1165 : ""Persian_121"" (confiance : 100%)
+2. Image ID 1177 : ""Persian_135"" (confiance : 100%)
+3. Image ID 2983 : ""Persian_15"" (confiance : 100%)
+4. Image ID 2988 : ""Persian_164"" (confiance : 100%)
+5. Image ID 2989 : ""Persian_165"" (confiance : 100%)
+6. Image ID 3022 : ""Persian_19"" (confiance : 100%)
+7. Image ID 5995 : ""Persian_32"" (confiance : 100%)
+8. Image ID 6025 : ""Persian_64"" (confiance : 100%)
+9. Image ID 6045 : ""Persian_83"" (confiance : 100%)
+10. Image ID 1150 : ""Persian_104"" (confiance : 100%)
+
+Tous ces chats persans ont été prédits avec une confiance maximale."
+8,Combien d'images de Bengal le modèle a-t-il prédites avec plus de 80 % de confiance ?,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0.8}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0.8}}]",True,True,True,"Le modèle a prédit 185 images de Bengal avec plus de 80% de confiance, dont 166 étaient correctement identifiées."
+9,Liste quelques Siamese dont la confiance dépasse 0.95.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Siamese"", ""min_confidence"": 0.95}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Siamese"", ""min_confidence"": 0.95, ""max_results"": 10}}]",True,True,True,"Voici quelques images de Siamese avec une confiance supérieure à 95% :
+
+- Siamese_114
+- Siamese_106
+- Siamese_204
+- Siamese_27
+- Siamese_71
+- Siamese_99
+- Siamese_128
+- Siamese_152
+- Siamese_162
+- Siamese_191"
+10,Combien d'images ont été prédites comme Pug ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Pug""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Pug"", ""split"": ""all""}}]",True,True,True,Le modèle a prédit 200 images comme étant des Pug.
+11,Donne-moi la distribution des prédictions sur toutes les races.,False,"[{""tool"": ""count_by"", ""args"": {}}]","[{""tool"": ""count_by"", ""args"": {""split"": ""all""}}]",True,True,True,"Sur toutes les races, les prédictions sont distribuées comme suit : Bengal (226), American Bulldog (220), German Shorthaired (216), Boxer (213), Beagle (213), Ragdoll (210), Abyssinian (209), Saint Bernard (209), Scottish Terrier (207), Miniature Pinscher (206), Pomeranian (206), Shiba Inu (206), Siamese (203), Wheaten Terrier (203), Samoyed (203), Japanese Chin (201), Yorkshire Terrier (201), Keeshond (200), Leonberger (200), Pug (200), English Setter (199), Maine Coon (199), Newfoundland (197), Sphynx (196), English Cocker Spaniel (194), Great Pyrenees (193), Havanese (192), Basset Hound (190), British Shorthair (190), Russian Blue (190), Bombay (189), Persian (188), Birman (186), Chihuahua (186), Egyptian Mau (175), Staffordshire Bull Terrier (173), American Pit Bull Terrier (160)."
+12,Combien de Sphynx le modèle a-t-il trouvés ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Sphynx""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Sphynx"", ""split"": ""all""}}]",True,True,True,"Le modèle a prédit 196 images de Sphynx, et il y avait en réalité 200 images de Sphynx dans la collection."
+13,"Avec quelles races le modèle confond-il le plus le Staffordshire Bull Terrier, et pourquoi à ton avis ?",False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Staffordshire Bull Terrier""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Staffordshire Bull Terrier""}}]",True,True,True,"Le modèle confond le plus le Staffordshire Bull Terrier avec l'American Bulldog. Cela pourrait être dû à la similarité dans la morphologie et la taille de ces races. Les races comme l'American Pit Bull Terrier, le Boxer, le German Shorthaired Pointer, le Chihuahua, le Beagle et le Miniature Pinscher sont également confondues, mais à un moindre degré."
+14,Quelles races sont souvent confondues avec le Birman ?,False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Birman""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Birman""}}]",True,True,True,"Le Birman est souvent confondu avec le Ragdoll. Voici quelques images où le Ragdoll a été prédit à la place du Birman avec une confiance supérieure à 80% :
+
+1. Birman_192
+2. Birman_197
+3. Birman_198
+4. Birman_201
+5. Birman_24
+
+Cela pourrait être dû à la similarité dans la morphologie et la couleur des deux races."
+15,Le modèle se trompe sur le Basset Hound : avec quoi le confond-il ?,False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Basset Hound""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Basset Hound""}}]",True,True,True,"Le modèle confond souvent le Basset Hound avec le Beagle. En effet, il a classé 9 images de Basset Hound comme étant des Beagles, et 3 images de Beagle comme étant des Basset Hound. Les autres races confondues sont moins fréquentes."
+16,Avec quelle race le modèle confond-il le plus le Ragdoll ? Montre-moi ensuite des images de cette race prédites à plus de 90 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Ragdoll""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Birman"", ""min_confidence"": 0.9}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Ragdoll"", ""split"": ""test""}}]",False,False,False,"Le modèle confond le plus le Ragdoll avec le Birman. Voici quelques images prédites comme étant du Birman avec une confiance supérieure à 90% :
+
+1. Image ID: 6267, Nom de fichier: Ragdoll_219
+2. Image ID: 6270, Nom de fichier: Ragdoll_228
+3. Image ID: 6272, Nom de fichier: Ragdoll_235
+
+Ces images ont été prédites comme étant du Birman avec des confiances respectives de 64.3%, 96.5% et 95.2%."
+17,"Quelle race le modèle prédit-il pour beagle_12, et combien d'images de cette race a-t-il prédites au total ?",True,"[{""tool"": ""classify"", ""args"": {""image"": ""beagle_12""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Beagle""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""beagle_12""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Beagle""}}]",True,True,True,"Le modèle a prédit 213 images comme étant des Beagles. En total, il y a 7,349 images dans la collection."
+18,Avec quelle race l'Egyptian Mau est-il le plus confondu ? Combien d'images de cette race le modèle a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Egyptian Mau""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Bengal""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Egyptian Mau""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Bengal"", ""min_confidence"": 0, ""max_results"": 10}}]",False,False,True,Le modèle a prédit 226 images de la race Bengal.
+19,"Classe l'image Persian_10, puis montre-moi d'autres images de la race prédite avec plus de 95 % de confiance.",True,"[{""tool"": ""classify"", ""args"": {""image"": ""Persian_10""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Persian"", ""min_confidence"": 0.95}}]","[{""tool"": ""classify"", ""args"": {""image"": ""Persian_10""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Persian"", ""min_confidence"": 0.95}}]",True,True,True,"L'image Persian_10 est clairement classée comme un Persan. Voici d'autres images prédites comme étant un Persan avec plus de 95% de confiance :
+
+1. Persian_121
+2. Persian_135
+3. Persian_15
+4. Persian_164
+5. Persian_165
+6. Persian_19
+7. Persian_32
+8. Persian_64
+9. Persian_83
+10. Persian_104
+
+Toutes ces images ont été prédites avec une grande confiance (100%)."
+20,Quelle est la race de Bengal_10 et quelles sont les 3 images qui lui ressemblent le plus ?,True,"[{""tool"": ""classify"", ""args"": {""image"": ""Bengal_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""Bengal_10"", ""k"": 3}}]","[{""tool"": ""classify"", ""args"": {""image"": ""Bengal_10""}}, {""tool"": ""find_similar"", ""args"": {""k"": 3, ""image"": ""Bengal_10""}}]",True,True,True,"L'image Bengal_10 est classée comme un Bengal avec une grande confiance (99.5%). Les 3 images qui lui ressemblent le plus sont Bengal_27, Bengal_65 et Bengal_4."
