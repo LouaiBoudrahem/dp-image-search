@@ -1,0 +1,13 @@
+configuration,seeds,top1_mean,top1_std,top5_mean,top5_std,p5_mean,p5_std,params_m,seconds_per_epoch
+efficientnet_b0_pretrained,1,92.20,nan,99.62,nan,90.08,nan,4.1,132
+mobilenet_v3_large_pretrained,1,89.94,nan,99.40,nan,88.21,nan,4.2,96
+resnet18_pretrained_bs16,1,87.93,nan,98.88,nan,87.96,nan,11.2,134
+resnet18_pretrained_bs64,1,90.32,nan,99.18,nan,89.39,nan,11.2,126
+resnet18_pretrained_lr1e-3,1,84.52,nan,98.39,nan,81.39,nan,11.2,128
+resnet18_pretrained_lr1e-5,1,86.29,nan,98.99,nan,87.11,nan,11.2,129
+resnet18_pretrained_ls0.1,1,89.72,nan,99.18,nan,89.13,nan,11.2,129
+resnet18_pretrained_noaug,1,89.13,nan,99.05,nan,89.32,nan,11.2,128
+resnet18_pretrained_ref,1,90.32,nan,99.45,nan,89.50,nan,11.2,110
+resnet18_pretrained_wd0.05,1,90.46,nan,99.43,nan,89.51,nan,11.2,116
+resnet18_scratch_ref,1,40.31,nan,76.29,nan,30.81,nan,11.2,126
+resnet18_scratch_sameproto,1,29.19,nan,64.35,nan,20.10,nan,11.2,128

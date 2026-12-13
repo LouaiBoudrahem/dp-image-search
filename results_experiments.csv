@@ -1,0 +1,13 @@
+run,pretrained,augment,seed,epochs,val_top1,test_top1,test_top5
+resnet18_pretrained_ref_seed0,True,True,0,10,0.9366,0.9032,0.9945
+resnet18_scratch_ref_seed0,False,True,0,30,0.4819,0.4031,0.7629
+resnet18_scratch_sameproto_seed0,False,True,0,10,0.3841,0.2919,0.6435
+resnet18_pretrained_noaug_seed0,True,False,0,10,0.9457,0.8913,0.9905
+resnet18_pretrained_lr1e-3_seed0,True,True,0,10,0.8804,0.8452,0.9839
+resnet18_pretrained_lr1e-5_seed0,True,True,0,10,0.8877,0.8629,0.9899
+resnet18_pretrained_bs16_seed0,True,True,0,10,0.9348,0.8793,0.9888
+resnet18_pretrained_bs64_seed0,True,True,0,10,0.9457,0.9032,0.9918
+resnet18_pretrained_ls0.1_seed0,True,True,0,10,0.9420,0.8972,0.9918
+resnet18_pretrained_wd0.05_seed0,True,True,0,10,0.9384,0.9046,0.9943
+mobilenet_v3_large_pretrained_seed0,True,True,0,10,0.9511,0.8994,0.9940
+efficientnet_b0_pretrained_seed0,True,True,0,10,0.9511,0.9220,0.9962
