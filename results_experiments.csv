@@ -11,3 +11,4 @@ resnet18_pretrained_ls0.1_seed0,True,True,0,10,0.9420,0.8972,0.9918
 resnet18_pretrained_wd0.05_seed0,True,True,0,10,0.9384,0.9046,0.9943
 mobilenet_v3_large_pretrained_seed0,True,True,0,10,0.9511,0.8994,0.9940
 efficientnet_b0_pretrained_seed0,True,True,0,10,0.9511,0.9220,0.9962
+convnext_tiny_pretrained_seed0,True,True,0,10,0.9801,0.9419,0.9978

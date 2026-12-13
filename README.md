@@ -59,7 +59,7 @@ python evaluate_experiments.py     # outputs/experiments_summary.txt and outputs
 
 Results (seed 0, test top-1): reference 90.3%; without augmentation 89.1%; lr 1e-3 84.5% and lr 1e-5 86.3%; batch 16
 87.9% and batch 64 90.3%; label smoothing 0.1 89.7%; weight decay 0.05 90.5%; MobileNetV3-Large 89.9%;
-EfficientNet-B0 92.2% (4.1 M parameters instead of 11.2 M). From scratch with exactly the pre-trained protocol: 29.2%.
+EfficientNet-B0 92.2% (4.1 M parameters instead of 11.2 M); ConvNeXt-Tiny 94.2% (27.8 M parameters, 2.5 times slower to train). From scratch with exactly the pre-trained protocol: 29.2%.
 Only one seed per variant, so differences below one point are not significant.
 
 ## Where does the model look? (Grad-CAM)

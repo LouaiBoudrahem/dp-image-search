@@ -1,4 +1,5 @@
 configuration,seeds,top1_mean,top1_std,top5_mean,top5_std,p5_mean,p5_std,params_m,seconds_per_epoch
+convnext_tiny_pretrained,1,94.19,nan,99.78,nan,94.39,nan,27.8,290
 efficientnet_b0_pretrained,1,92.20,nan,99.62,nan,90.08,nan,4.1,132
 mobilenet_v3_large_pretrained,1,89.94,nan,99.40,nan,88.21,nan,4.2,96
 resnet18_pretrained_bs16,1,87.93,nan,98.88,nan,87.96,nan,11.2,134
