@@ -1,5 +1,6 @@
 Modèle : qwen2.5:7b | 12 requêtes (4 à 1 outil, 8 enchaînées)
-Bons outils             : 75 %
-Bons outils + arguments : 75 %
+Bons outils             : 58 %
+Bons outils + arguments : 50 %
   requêtes à 1 outil    : 100 %
-  requêtes enchaînées   : 62 %
+  requêtes enchaînées   : 25 %
+Réponse finale correcte : 58 %

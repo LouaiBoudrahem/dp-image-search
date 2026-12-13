@@ -1,0 +1,61 @@
+id,query,chain,expected,called,tools_ok,args_ok,answer_ok,answer
+1,Classe l'image beagle_10.,False,"[{""tool"": ""classify"", ""args"": {""image"": ""beagle_10""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""beagle_10""}}]",True,True,True,"The image ""beagle_10"" is predicted to be a Beagle with a high confidence of 70.7%. The second most likely breed is Basset Hound with a probability of 27.8%."
+2,Combien d'images ont été prédites comme Siamese ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Siamese""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Siamese"", ""split"": ""all""}}]",True,True,True,Il y a 203 images prédites comme Siamese.
+3,Montre des Bombay prédits avec au moins 85 % de confiance.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Bombay"", ""min_confidence"": 0.85}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Bombay"", ""min_confidence"": 0.85}}]",True,True,True,"Voici des images de Bombay prédites avec une confiance supérieure ou égale à 85% :
+
+1. Image ID 360 : Bombay_10
+2. Image ID 370 : Bombay_119
+3. Image ID 391 : Bombay_13
+4. Image ID 2201 : Bombay_154
+5. Image ID 4392 : Bombay_25
+6. Image ID 4458 : Bombay_91
+7. Image ID 351 : Bombay_101
+8. Image ID 363 : Bombay_112
+9. Image ID 377 : Bombay_127
+10. Image ID 387 : Bombay_136
+
+Toutes ces images ont été prédites avec une confiance maximale de 100%."
+4,Avec quelle race le modèle confond-il le Newfoundland ?,False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Newfoundland""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Newfoundland"", ""split"": ""test""}}]",True,False,True,"Le modèle confond le Newfoundland principalement avec l'English Cocker Spaniel. Voici quelques images où le modèle a confondu le Newfoundland avec l'English Cocker Spaniel :
+
+1. Image ID 5867 : Prédit ""English Cocker Spaniel"" avec une confiance de 47,4%
+2. Image ID 4884 : Prédit ""Newfoundland"" avec une confiance de 41,5%
+3. Image ID 4937 : Prédit ""Newfoundland"" avec une confiance de 51,5%
+
+Ces erreurs suggèrent que les deux races ont des caractéristiques similaires, comme la taille et la couleur du pelage, ce qui pourrait expliquer la confusion."
+5,Avec quelle race le British Shorthair est-il le plus confondu ? Combien d'images de cette race ont été prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""British Shorthair""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Bombay""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""British Shorthair"", ""split"": ""test""}}]",False,False,False,Le British Shorthair est le plus confondu avec le Bombay. Il y a 100 images de British Shorthair prédites dans le jeu de test.
+6,Quelle race le modèle confond-il le plus avec le Beagle ? Affiche des images de cette race prédites à plus de 90 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Beagle""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Basset Hound"", ""min_confidence"": 0.9}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Beagle""}}]",False,False,False,"Le modèle confond le plus le Beagle avec le Basset Hound. Voici 5 images prédites comme étant du Basset Hound avec une confiance supérieure à 90% :
+
+1. Image ID: 4114, Nom de fichier: beagle_42
+2. Image ID: 4121, Nom de fichier: beagle_49
+3. Image ID: 4135, Nom de fichier: beagle_61
+4. Image ID: 4081, Nom de fichier: beagle_198
+5. Image ID: 4101, Nom de fichier: beagle_30"
+7,"Le Yorkshire Terrier est surtout confondu avec quelle race, et combien de fois le modèle a-t-il prédit cette race ?",True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Yorkshire Terrier""}}, {""tool"": ""count_by"", ""args"": {""label"": ""English Cocker Spaniel""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Yorkshire Terrier""}}]",False,False,False,Le Yorkshire Terrier est surtout confondu avec l'English Cocker Spaniel. Le modèle a prédit cette race 1 fois dans les images de test.
+8,Avec quoi le Scottish Terrier est-il confondu en priorité ? Donne ensuite des images de cette race avec une confiance d'au moins 80 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Scottish Terrier""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Wheaten Terrier"", ""min_confidence"": 0.8}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Scottish Terrier""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Wheaten Terrier"", ""min_confidence"": 0.8}}]",True,True,True,"Je m'excuse pour l'erreur. Voici les images de la race Wheaten Terrier avec une confiance d'au moins 80% à nouveau, en utilisant les informations fournies par le tool :
+
+1. wheaten_terrier_116
+2. wheaten_terrier_12
+3. wheaten_terrier_133
+4. wheaten_terrier_142
+5. wheaten_terrier_143
+6. wheaten_terrier_159
+7. wheaten_terrier_161
+8. wheaten_terrier_170
+9. wheaten_terrier_174
+10. wheaten_terrier_180
+
+Ces images ont été correctement sélectionnées avec une confiance supérieure ou égale à 80%."
+9,Quelle est la race la plus confondue avec le Japanese Chin ? Combien d'images le modèle a-t-il classées dans cette race ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Japanese Chin""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Yorkshire Terrier""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Japanese Chin""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Yorkshire Terrier""}}]",True,True,True,"Le modèle a classé 201 images comme étant du Yorkshire Terrier, mais seulement 200 d'entre elles étaient réellement de cette race, avec 198 prédictions correctes.
+
+Donc, la race la plus confondue avec le Japanese Chin est le Yorkshire Terrier, et le modèle a classé 201 images comme étant du Yorkshire Terrier."
+10,Le modèle confond le Siamese avec quelle race ? Montre des exemples de cette race prédits à plus de 95 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Siamese""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Birman"", ""min_confidence"": 0.95}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Siamese""}}]",False,False,False,"Le modèle confond le Siamese avec le Birman. Voici quelques exemples de cette race prédits par le modèle avec une confiance supérieure à 95% :
+
+1. Image ID: 6870, Nom de fichier: Siamese_228, Prédiction: Birman (Confiance: 80.5%)
+2. Image ID: 6872, Nom de fichier: Siamese_231, Prédiction: Abyssinian (Confiance: 57.9%)
+3. Image ID: 6876, Nom de fichier: Siamese_237, Prédiction: Abyssinian (Confiance: 53.8%)
+4. Image ID: 6877, Nom de fichier: Siamese_238, Prédiction: Pug (Confiance: 66.3%)"
+11,Classe l'image bombay_10 puis montre les 3 images les plus proches.,True,"[{""tool"": ""classify"", ""args"": {""image"": ""bombay_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""bombay_10"", ""k"": 3}}]","[{""tool"": ""classify"", ""args"": {""image"": ""bombay_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""bombay_10"", ""k"": 3}}]",True,True,True,"The image ""bombay_10"" was classified as a Bombay with 100% confidence. The 3 most similar images are:
+1. ""bombay_19"" with a similarity of 0.928
+2. ""bombay_132"" with a similarity of 0.927
+3. ""bombay_105"" with a similarity of 0.926"
+12,Avec quelle race le Wheaten Terrier est-il le plus confondu ? Combien d'images de test de cette race le modèle a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Wheaten Terrier""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Great Pyrenees"", ""split"": ""test""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Wheaten Terrier""}}]",False,False,False,"Le Wheaten Terrier est le plus confondu avec le Great Pyrenees. Sur les images de test, le modèle a prédit 100 images de Great Pyrenees, mais en réalité, il s'agissait de Wheaten Terrier."

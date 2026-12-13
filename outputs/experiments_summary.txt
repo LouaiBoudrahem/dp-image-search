@@ -1,0 +1,16 @@
+Experiments on the test set (mean ± std over the seeds available)
+
+configuration                              seeds         top-1         top-5   precision@5 params (M)  s/epoch
+convnext_tiny_pretrained                       1          94.2          99.8          94.4       27.8      290
+efficientnet_b0_pretrained                     1          92.2          99.6          90.1        4.1      132
+mobilenet_v3_large_pretrained                  1          89.9          99.4          88.2        4.2       96
+resnet18_pretrained_bs16                       1          87.9          98.9          88.0       11.2      134
+resnet18_pretrained_bs64                       1          90.3          99.2          89.4       11.2      126
+resnet18_pretrained_lr1e-3                     1          84.5          98.4          81.4       11.2      128
+resnet18_pretrained_lr1e-5                     1          86.3          99.0          87.1       11.2      129
+resnet18_pretrained_ls0.1                      1          89.7          99.2          89.1       11.2      129
+resnet18_pretrained_noaug                      1          89.1          99.0          89.3       11.2      128
+resnet18_pretrained_ref                        1          90.3          99.5          89.5       11.2      110
+resnet18_pretrained_wd0.05                     1          90.5          99.4          89.5       11.2      116
+resnet18_scratch_ref                           1          40.3          76.3          30.8       11.2      126
+resnet18_scratch_sameproto                     1          29.2          64.3          20.1       11.2      128

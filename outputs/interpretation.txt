@@ -1,0 +1,15 @@
+Model: models/resnet18_pretrained_seed0.pt | test images: 3669 | top-1 0.899
+
+Grad-CAM vs pet segmentation (trimaps)
+  all      n=3669 | heat on the animal 80.9% (animal covers 60.0% of the image) | peak on the animal 99.2%
+  correct  n=3300 | heat on the animal 81.5% (animal covers 60.7% of the image) | peak on the animal 99.5%
+  errors   n= 369 | heat on the animal 75.6% (animal covers 54.3% of the image) | peak on the animal 96.2%
+
+Test top-1 after removing one cue      fine-tuned   from scratch
+  original                                    89.9%      41.3%
+  grayscale (no colour)                       72.0%      25.0%
+  patches shuffled 2x2 (shape broken)         83.3%      31.7%
+  patches shuffled 4x4 (shape broken)         63.4%      20.5%
+  strong blur (texture removed, shape kept)     9.4%       7.0%
+  background removed (animal only)            86.9%      38.4%
+  animal removed (background only)             3.7%       4.1%

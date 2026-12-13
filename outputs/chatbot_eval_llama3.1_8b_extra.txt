@@ -1,0 +1,6 @@
+Modèle : llama3.1:8b | 12 requêtes (4 à 1 outil, 8 enchaînées)
+Bons outils             : 58 %
+Bons outils + arguments : 42 %
+  requêtes à 1 outil    : 100 %
+  requêtes enchaînées   : 12 %
+Réponse finale correcte : 42 %

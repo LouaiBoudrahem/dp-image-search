@@ -24,7 +24,8 @@ for research and commercial use; the copyright of the images remains with their 
 Size: about 800 MB, small enough to fine-tune a ResNet-18 on a laptop.
 
 ## Image model
-- `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`, `--arch resnet50`, `--no-augment` (ablation without data augmentation).
+- `python train.py` trains a pretrained ResNet-18 (seed 0). Options: `--seed N`, `--scratch`, `--epochs N`, `--lr X`, `--batch-size N`, `--no-augment` (ablation without data augmentation), `--label-smoothing X`, `--weight-decay X` (AdamW), `--head-lr-mult X`, and `--arch` (`resnet18`, `resnet50`, `mobilenet_v3_large`, `efficientnet_b0`, `convnext_tiny`).
+- Each run writes its learning curve (train / validation loss and accuracy, epoch by epoch) to `outputs/history/<run>.csv`.
 - `run_all.bat` (Windows) or `./run_all.sh` (Mac/Linux) runs all 6 runs (3 seeds pretrained + 3 seeds scratch).
 - The dataset (~800 MB) is downloaded automatically into `data/` the first time.
 - Results go to `results.csv`, weights to `models/` (the 6 trained checkpoints, 3 seeds × pretrained/scratch, are included in the repository).
@@ -46,7 +47,33 @@ Check the MCP server and its 5 tools without any LLM:
 python mcp_server.py --test
 ```
 
+## Experiments requested by the peer reviews
+`./run_experiments.sh` runs, with the same protocol as the main runs (about 12 hours on an Apple M-series laptop; `QUICK=1 ./run_experiments.sh` runs only seed 0 and skips ConvNeXt, about 5 hours):
+a clean ablation of pre-training (from scratch with exactly the pre-trained settings), an ablation of data augmentation,
+learning rates 1e-3 and 1e-5, batch sizes 16 and 64, label smoothing 0.1, weight decay 0.05, and three other
+pre-trained architectures (MobileNetV3-Large, EfficientNet-B0, ConvNeXt-Tiny). Checkpoints go to `models/experiments/`
+(not in the repository, too large), results to `results_experiments.csv` and `outputs/history/`. Then:
+```
+python evaluate_experiments.py     # outputs/experiments_summary.txt and outputs/learning_curves.png
+```
+
+Results (seed 0, test top-1): reference 90.3%; without augmentation 89.1%; lr 1e-3 84.5% and lr 1e-5 86.3%; batch 16
+87.9% and batch 64 90.3%; label smoothing 0.1 89.7%; weight decay 0.05 90.5%; MobileNetV3-Large 89.9%;
+EfficientNet-B0 92.2% (4.1 M parameters instead of 11.2 M); ConvNeXt-Tiny 94.2% (27.8 M parameters, 2.5 times slower to train). From scratch with exactly the pre-trained protocol: 29.2%.
+Only one seed per variant, so differences below one point are not significant.
+
+## Where does the model look? (Grad-CAM)
+```
+python interpret.py
+```
+Draws Grad-CAM heat maps for the 12 random errors and 12 random correct predictions (`outputs/gradcam_errors.png`,
+`outputs/gradcam_correct.png`), compares them with the pet segmentation masks of the dataset, and measures the test
+accuracy after removing one cue at a time (colour, shape, texture, background, animal): `outputs/interpretation.txt`.
+
 ## Output for the MCP tools
+`count_by` and `filter_images` take an optional `split`: `"all"` (default) or `"test"`, to count only the images the model
+never saw during training (89.9% correct there, against 98.6% on the training images).
+
 - `index.csv`: `path, true_label, predicted_label, confidence, top2, top2_conf, top3, top3_conf`, one row per image
 - `embeddings.npy`: one 512-number row per image, same order as `index.csv`
 - `classes.json`: the 37 class names
@@ -81,13 +108,38 @@ Once the chatbot is running, try asking these questions to test the different to
 
 ## Chatbot evaluation
 
-`chatbot_tests.json` contains 20 test queries (15 single-tool, 5 that chain two tools) with the expected tool and arguments.
-`eval_chatbot.py` sends them to the LLM and reports the rate of correct tool calls (right tools, and right tools + right arguments):
+Four sets of queries, each with the expected tools and arguments:
+- `chatbot_tests.json`: 20 test queries (15 single-tool, 5 that chain two tools), used to improve the prompt;
+- `chatbot_tests_extra.json`: 12 control queries (8 chained), not used to tune the prompt, but used to diagnose the
+  chained-question failure below, so its scores are somewhat optimistic too;
+- `chatbot_tests_v2.json`: 20 more control queries (12 chained, 3 on the test split), written after the peer reviews;
+- `chatbot_tests_v3.json`: 12 more queries (8 chained), whose expected answers are computed by the MCP tools themselves.
+
+`eval_chatbot.py` sends them to the LLM and reports the rate of correct tool calls (right tools, and right tools + right
+arguments) and whether the final answer is right (it must contain the key fact returned by the expected tools):
 ```
-python eval_chatbot.py                                   # local model (qwen2.5:7b)
+python eval_chatbot.py                                   # local model (qwen2.5:7b), 20 test queries
+python eval_chatbot.py --tests chatbot_tests_v2.json     # another query set
+python eval_chatbot.py --model llama3.1:8b               # another local model (ollama pull llama3.1:8b)
 python eval_chatbot.py --model llama3.1:8b --host http://HOTE_CRIL:11434
 ```
 Results are written to `outputs/chatbot_eval_<model>.csv` (one row per query) and `outputs/chatbot_eval_<model>.txt` (summary).
+
+Current results (final answer correct / chained queries correct):
+
+| Query set | qwen2.5:7b | llama3.1:8b |
+|---|---|---|
+| test (20) | 95% / 60% | 70% / 20% |
+| extra (12) | 58% / 25% | 42% / 12% |
+| v2 (20) | 60% / 33% | 50% / 33% |
+| v3 (12) | 58% / 38% | 42% / 12% |
+
+Single-tool queries work (75 to 100% depending on the set). Chained queries often fail: the LLM makes the first call,
+then writes its answer without the second one and invents a number (usually "100 images"). `chatbot.py` now rejects
+once an answer that contains a number no tool returned, but this does not catch the invented 100, because
+`most_confused` already returns `test_images_of_breed: 100`. The `*_sansverif` files are the same evaluations without
+this check: it changes nothing for qwen2.5 and costs llama3.1 5 points on two sets.
+
 ## Response Example
 
 bot > Le modèle confond le plus le Staffordshire Bull Terrier avec l'American Pit Bull Terrier, suivi de l'American Bulldog et du Boxer. 

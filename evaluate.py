@@ -15,7 +15,7 @@ from torch.utils.data import ConcatDataset, DataLoader
 from torchvision import datasets, transforms
 from sklearn.metrics import classification_report, confusion_matrix
 
-from train import MEAN, STD, arch_from_path, build_model, get_device
+from train import MEAN, STD, arch_from_path, build_model, get_device, get_head, set_head
 
 TEST_TF = transforms.Compose([
     transforms.Resize(256), transforms.CenterCrop(224),
@@ -31,15 +31,15 @@ def load_model(path, device):
 
 @th.no_grad()
 def predict(model, loader, device):
-    fc = model.fc
-    model.fc = nn.Identity()
+    fc = get_head(model)
+    set_head(model, nn.Identity())  # the network now returns the embedding (input of the last layer)
     embs, probs, labels = [], [], []
     for images, y in loader:
         e = model(images.to(device))
         embs.append(e.cpu())
         probs.append(fc(e).softmax(dim=1).cpu())
         labels.append(y)
-    model.fc = fc
+    set_head(model, fc)
     return th.cat(embs).numpy(), th.cat(probs).numpy(), th.cat(labels).numpy()
 
 

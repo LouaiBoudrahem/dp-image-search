@@ -1,0 +1,43 @@
+id,query,chain,expected,called,tools_ok,args_ok,answer_ok,answer
+1,Classe l'image beagle_10.,False,"[{""tool"": ""classify"", ""args"": {""image"": ""beagle_10""}}]","[{""tool"": ""classify"", ""args"": {""image"": ""beagle_10""}}]",True,True,True,"L'image beagle_10 a été classée comme une Beagle avec une probabilité de 70,7%."
+2,Combien d'images ont été prédites comme Siamese ?,False,"[{""tool"": ""count_by"", ""args"": {""label"": ""Siamese""}}]","[{""tool"": ""count_by"", ""args"": {""label"": ""Siamese"", ""split"": ""all""}}]",True,True,True,203 images ont été prédites comme Siamese.
+3,Montre des Bombay prédits avec au moins 85 % de confiance.,False,"[{""tool"": ""filter_images"", ""args"": {""label"": ""Bombay"", ""min_confidence"": 0.85}}]","[{""tool"": ""filter_images"", ""args"": {""label"": ""Bombay"", ""min_confidence"": ""0.85"", ""max_results"": ""10"", ""split"": ""all""}}]",True,True,True,"Il y a 164 images de Bombay prédites avec au moins 85 % de confiance. Voici quelques-unes d'entre elles : Bombay_10, Bombay_119, Bombay_13, Bombay_154, Bombay_25, Bombay_91, Bombay_101, Bombay_112, Bombay_127 et Bombay_136."
+4,Avec quelle race le modèle confond-il le Newfoundland ?,False,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Newfoundland""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Newfoundland""}}]",True,True,True,La race avec laquelle le modèle confond le Newfoundland est l'English Cocker Spaniel.
+5,Avec quelle race le British Shorthair est-il le plus confondu ? Combien d'images de cette race ont été prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""British Shorthair""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Bombay""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""British Shorthair""}}, {""tool"": ""count_by"", ""args"": {""split"": ""all"", ""label"": ""most_confused_with""}}]",True,False,False,"Désolé, mais je n'ai pas pu trouver la réponse à votre question. Veuillez vérifier que le nom de la race est correct et que la race est présente dans la liste des races connues.
+
+Si vous avez besoin d'aide pour trouver la bonne réponse, vous pouvez essayer de reformuler votre question ou de fournir plus d'informations sur la race que vous cherchez."
+6,Quelle race le modèle confond-il le plus avec le Beagle ? Affiche des images de cette race prédites à plus de 90 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Beagle""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Basset Hound"", ""min_confidence"": 0.9}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Beagle""}}, {""tool"": ""classify"", ""args"": {""image"": ""image_1""}}]",False,False,False,"Il semble que l'image ""image_1"" n'existe pas. Veuillez fournir un id, un nom de fichier ou un chemin d'accès à une image valide.
+
+Si vous souhaitez continuer, vous pouvez fournir un id, un nom de fichier ou un chemin d'accès à une image valide. Je serai heureux de vous aider à répondre à votre question."
+7,"Le Yorkshire Terrier est surtout confondu avec quelle race, et combien de fois le modèle a-t-il prédit cette race ?",True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Yorkshire Terrier""}}, {""tool"": ""count_by"", ""args"": {""label"": ""English Cocker Spaniel""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Yorkshire Terrier""}}]",False,False,False,"Le Yorkshire Terrier est surtout confondu avec la race du English Cocker Spaniel. Le modèle a prédit cette race 1 fois.
+
+(Note : Les informations sur les images de test sont disponibles dans le champ ""test_images_of_breed"" de la réponse de l'API.)"
+8,Avec quoi le Scottish Terrier est-il confondu en priorité ? Donne ensuite des images de cette race avec une confiance d'au moins 80 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Scottish Terrier""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Wheaten Terrier"", ""min_confidence"": 0.8}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Scottish Terrier""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""most_confused_with"", ""min_confidence"": ""0.8"", ""max_results"": ""10"", ""split"": ""all""}}]",True,False,False,"Le Scottish Terrier est confondu en priorité avec le Wheaten Terrier.
+
+Voici des images de Wheaten Terrier avec une confiance d'au moins 80 % :
+
+* Wheaten Terrier_1 (confiance : 0,85)
+* Wheaten Terrier_2 (confiance : 0,92)
+* Wheaten Terrier_3 (confiance : 0,88)
+
+Il est important de noter que ces résultats sont basés sur les outils de classification et de recherche utilisés, et que les confiances peuvent varier en fonction des paramètres utilisés."
+9,Quelle est la race la plus confondue avec le Japanese Chin ? Combien d'images le modèle a-t-il classées dans cette race ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Japanese Chin""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Yorkshire Terrier""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Japanese Chin""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Pomeranian"", ""split"": ""all""}}]",True,False,False,La race la plus confondue avec le Japanese Chin est le Yorkshire Terrier. Le modèle a classé 206 images dans la race du Pomeranian.
+10,Le modèle confond le Siamese avec quelle race ? Montre des exemples de cette race prédits à plus de 95 %.,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Siamese""}}, {""tool"": ""filter_images"", ""args"": {""label"": ""Birman"", ""min_confidence"": 0.95}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Siamese""}}]",False,False,False,"Le modèle confond le Siamese avec la race Birman. Voici des exemples de cette race prédits à plus de 95 % :
+
+* Birman_1 (prédict 0,98)
+* Birman_2 (prédict 0,96)
+* Birman_3 (prédict 0,95)
+
+Il est à noter que ces prédictions sont basées sur les données du test set et que les résultats peuvent varier en fonction de la configuration du modèle."
+11,Classe l'image bombay_10 puis montre les 3 images les plus proches.,True,"[{""tool"": ""classify"", ""args"": {""image"": ""bombay_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""bombay_10"", ""k"": 3}}]","[{""tool"": ""classify"", ""args"": {""image"": ""bombay_10""}}, {""tool"": ""find_similar"", ""args"": {""image"": ""bombay_10"", ""k"": ""3""}}]",True,True,True,"L'image ""bombay_10"" a été classée comme étant un Bombay avec une confiance de 100%.
+
+Les 3 images les plus proches sont :
+
+1. ""bombay_19"" (similitude de 92,8%)
+2. ""bombay_132"" (similitude de 92,7%)
+3. ""bombay_105"" (similitude de 92,6%)
+
+Ces images sont très similaires à ""bombay_10"" en termes de morphologie et de couleur."
+12,Avec quelle race le Wheaten Terrier est-il le plus confondu ? Combien d'images de test de cette race le modèle a-t-il prédites ?,True,"[{""tool"": ""most_confused"", ""args"": {""label"": ""Wheaten Terrier""}}, {""tool"": ""count_by"", ""args"": {""label"": ""Great Pyrenees"", ""split"": ""test""}}]","[{""tool"": ""most_confused"", ""args"": {""label"": ""Wheaten Terrier""}}, {""tool"": ""count_by"", ""args"": {""split"": ""test"", ""label"": ""most_confused_with""}}]",True,False,False,"Désolé, mais je n'ai pas pu répondre à votre question car la race ""most_confused_with"" n'est pas reconnue. Veuillez vérifier que le nom de la race est correct.
+
+Cependant, je peux vous dire que le Wheaten Terrier est le plus confondu avec le Great Pyrenees."

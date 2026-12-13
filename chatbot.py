@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -21,14 +22,16 @@ You MUST use the tools to get facts. Never invent numbers, breeds or image names
 Tools:
 - classify(image): top-3 predicted breeds of one image.
 - find_similar(image, k): the k most similar images (embedding nearest neighbours).
-- filter_images(label, min_confidence, max_results): images predicted as a breed, with a minimum confidence (0-1, so 80% = 0.8). Also gives the total count.
-- count_by(label): number of images predicted per breed (empty label = all breeds).
+- filter_images(label, min_confidence, max_results, split): images predicted as a breed, with a minimum confidence (0-1, so 80% = 0.8). Also gives the total count.
+- count_by(label, split): number of images predicted per breed (empty label = all breeds).
 - most_confused(label): breeds the model confuses with a given breed (test set). \
 Its field "most_confused_with" is the answer; "misclassified_examples" are ERRORS, never correct predictions.
 
 Rules:
 - An image is an id ("42"), a file name ("Abyssinian_1") or a file path.
 - Percentages must be converted to a 0-1 number.
+- Do not pass split, except when the user's own words mention the test set / test images: \
+then split="test" (most_confused already works on the test set and has no split).
 - "How many" questions use count_by. Use filter_images only when the user gives a confidence \
 threshold or asks to see images; never invent a threshold.
 - A question with two parts needs two tool calls. Do not answer before the second call.
@@ -65,16 +68,57 @@ async def open_session(host=None):
             yield session, client, tools
 
 
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def numbers_in(text):
+    """Nombres d'un texte (on ignore 0-9, souvent des numéros de liste ou des rangs)."""
+    out = set()
+    for n in NUMBER.findall(text.replace("\u202f", "").replace("7,349", "7349")):
+        x = float(n.replace(",", "."))
+        if x >= 10:
+            out.add(round(x, 1))
+    return out
+
+
+def ungrounded_numbers(answer, messages, calls):
+    """Nombres de la réponse qu'aucun outil n'a renvoyés et qui ne viennent pas de la question
+    ou du prompt système : signe que le modèle a répondu sans faire l'appel d'outil nécessaire."""
+    known = set()
+    for m in messages:
+        content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+        if content and (m.get("role") if isinstance(m, dict) else m.role) in ("system", "user"):
+            known |= numbers_in(content)
+    for c in calls:
+        for x in numbers_in(c["result"]) | {float(v) for v in NUMBER.findall(c["result"])}:
+            known |= {round(x, 1), round(x * 100, 1), round(x * 100)}  # 0.95 -> 95 %
+    return sorted(numbers_in(answer) - known)
+
+
 async def ask(session, client, model, tools, messages, max_steps=6, verbose=True):
-    """Boucle d'appel d'outils. Renvoie (réponse texte, liste des appels {tool, args, result})."""
+    """Boucle d'appel d'outils. Renvoie (réponse texte, liste des appels {tool, args, result}).
+    Vérification de la réponse finale : si elle contient un nombre qu'aucun outil n'a donné,
+    on la refuse une fois et on demande au modèle d'appeler l'outil qui manque."""
     calls = []
+    checked = False
     for _ in range(max_steps):
         resp = await client.chat(model=model, messages=messages, tools=tools,
                                  options={"temperature": 0})
         msg = resp.message
         messages.append(msg)
         if not msg.tool_calls:
-            return msg.content or "", calls
+            answer = msg.content or ""
+            bad = ungrounded_numbers(answer, messages, calls)
+            if bad and not checked:
+                checked = True
+                if verbose:
+                    print(f"  [check] nombres sans source : {bad}")
+                messages.append({"role": "user", "content":
+                    f"Check: your answer contains numbers that no tool returned ({', '.join(f'{b:g}' for b in bad)}). "
+                    "Do not guess. Call the tool that gives this information (for a second question about "
+                    "\"this breed\", use the breed found by the first tool), then answer again."})
+                continue
+            return answer, calls
         for tc in msg.tool_calls:
             name, args = tc.function.name, dict(tc.function.arguments)
             try:
